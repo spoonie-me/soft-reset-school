@@ -8,7 +8,10 @@
       "includeFiles": "backend/src/**"
     }
   },
+  "git": { "deploymentEnabled": { "claude/redirect-to-bedside": false } },
   "routes": [
+    { "src": "/(.*)", "status": 307, "headers": { "Location": "https://bedside.school/" } },
+
     { "src": "/api/(.*)", "dest": "/api" },
 
     { "src": "/advisors", "status": 308, "headers": { "Location": "/" } },
